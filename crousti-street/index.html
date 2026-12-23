@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crousti Street – Smash burgers, tacos et frites | Site de démonstration</title>
+  <meta name="description" content="Crousti Street : smash burgers, tacos et frites maison. Composez votre commande et envoyez-la sur WhatsApp. Site de démonstration.">
+  <meta name="theme-color" content="#FFFFFF">
+  <!-- Démo : ne pas indexer un restaurant fictif. À retirer pour un vrai client. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://adnmss196-glitch.github.io/vitrine229-demos/crousti-street/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Crousti Street – Smash burgers, tacos et frites">
+  <meta property="og:description" content="Composez votre commande et envoyez-la sur WhatsApp en un clic.">
+  <meta property="og:url" content="https://adnmss196-glitch.github.io/vitrine229-demos/crousti-street/">
+  <meta property="og:image" content="https://adnmss196-glitch.github.io/vitrine229-demos/crousti-street/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Double smash burger au cheddar fondu">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="images/burger.svg" type="image/svg+xml">
+
+  <!-- Une seule famille : Archivo (axe de largeur pour les titres condensés) -->
+  <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
+
+  <link rel="preload" as="image" href="images/double-smash-1080.webp" imagesrcset="images/double-smash-800.webp 800w, images/double-smash-1080.webp 1080w" imagesizes="100vw">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Données structurées (valeurs de démonstration à remplacer) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FastFoodRestaurant",
+    "name": "Crousti Street",
+    "url": "https://adnmss196-glitch.github.io/vitrine229-demos/crousti-street/",
+    "image": "https://adnmss196-glitch.github.io/vitrine229-demos/crousti-street/images/double-smash-1080.webp",
+    "telephone": "[À fournir par le client]",
+    "servesCuisine": ["Burgers", "Tacos", "Fast food"],
+    "priceRange": "$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "[À fournir par le client]",
+      "addressLocality": "Cotonou",
+      "addressCountry": "BJ"
+    },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "12:00",
+      "closes": "23:59"
+    }],
+    "hasMenu": "https://adnmss196-glitch.github.io/vitrine229-demos/crousti-street/#menu"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Bandeau démo : à supprimer pour un vrai client -->
+  <p class="demo-banner">Restaurant fictif, site de démonstration créé par Adnane MOUSSA. <a href="#" class="js-whatsapp">Le même pour votre restaurant ?</a></p>
+
+  <!-- En-tête -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#top" class="wordmark" aria-label="Crousti Street, retour en haut">Crousti Street</a>
+      <nav class="header__nav" aria-label="Navigation principale">
+        <a href="#menu">La carte</a>
+        <a href="#menus">Menus</a>
+        <a href="#infos">Infos</a>
+      </nav>
+      <button class="cart-button" type="button" aria-haspopup="dialog" aria-controls="cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7V6a6 6 0 0 1 12 0v1h2.2l-1 15H4.8l-1-15H6zm2 0h8V6a4 4 0 0 0-8 0v1z" fill="currentColor"/></svg>
+        <span class="cart-button__label">Panier</span>
+        <span class="cart-button__count" data-cart-count>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Premier écran : la photo produit est la star -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__img"
+           src="images/double-smash-1080.webp"
+           srcset="images/double-smash-800.webp 800w, images/double-smash-1080.webp 1080w"
+           sizes="100vw"
+           alt="Double smash burger, cheddar fondu et oignons caramélisés"
+           width="1080" height="1080" fetchpriority="high">
+      <div class="hero__content">
+        <p class="status" id="status" aria-live="polite"><span class="status__dot" aria-hidden="true"></span><span class="status__label">Horaires</span></p>
+        <h1 class="hero__title" id="hero-title">Smashé à la commande.</h1>
+        <p class="hero__lead">Viande pressée sur la plaque brûlante, cheddar fondu, frites coupées sur place. Prêt en 10 minutes.</p>
+        <a href="#menu" class="btn btn--primary">Commander</a>
+      </div>
+    </section>
+
+    <!-- Barre de catégories, fixe au défilement -->
+    <nav class="categories" aria-label="Sections de la carte">
+      <div class="categories__inner">
+        <a href="#burgers" class="is-active" aria-current="true">Burgers</a>
+        <a href="#tacos">Tacos et wraps</a>
+        <a href="#accompagnements">Accompagnements</a>
+        <a href="#boissons">Boissons et desserts</a>
+        <a href="#menus">Menus</a>
+        <a href="#infos">Infos et contact</a>
+      </div>
+    </nav>
+    <noscript><p class="noscript">Pour composer votre commande, activez JavaScript ou appelez-nous directement.</p></noscript>
+
+    <!-- La carte -->
+    <section class="menu" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <h2 class="section-title" id="menu-title">La carte</h2>
+        <p class="section-lead">Touchez un produit pour le détail, ou « + » pour l'ajouter directement. Prix indicatifs de démonstration.</p>
+
+        <!-- Les incontournables : grille photo -->
+        <div class="showcase">
+          <article class="product" data-id="double-smash" data-name="Double Smash" data-price="3500" data-img="images/double-smash" data-desc="Deux steaks smashés à la commande, double cheddar fondu, oignons caramélisés et sauce maison, dans un pain brioché toasté.">
+            <button class="product__open" type="button" aria-haspopup="dialog">
+              <img src="images/double-smash-400.webp" srcset="images/double-smash-400.webp 400w, images/double-smash-800.webp 800w" sizes="(min-width: 960px) 280px, 46vw" alt="" width="400" height="400" loading="lazy">
+              <span class="product__badge">Le plus commandé</span>
+              <span class="product__name">Double Smash</span>
+              <span class="product__price">3 500 FCFA</span>
+            </button>
+            <button class="add" type="button" aria-label="Ajouter Double Smash au panier">+</button>
+          </article>
+          <article class="product" data-id="tacos-fire" data-name="Tacos Fire" data-price="3000" data-img="images/tacos-fire" data-desc="Poulet mariné, frites, sauce fromagère et piment maison, gratiné à la plancha.">
+            <button class="product__open" type="button" aria-haspopup="dialog">
+              <img src="images/tacos-fire-400.webp" srcset="images/tacos-fire-400.webp 400w, images/tacos-fire-800.webp 800w" sizes="(min-width: 960px) 280px, 46vw" alt="" width="400" height="400" loading="lazy">
+              <span class="product__badge">Épicé</span>
+              <span class="product__name">Tacos Fire</span>
+              <span class="product__price">3 000 FCFA</span>
+            </button>
+            <button class="add" type="button" aria-label="Ajouter Tacos Fire au panier">+</button>
+          </article>
+          <article class="product" data-id="frites-cheddar" data-name="Frites Cheddar" data-price="1500" data-img="images/frites-cheddar" data-desc="Frites fraîches coupées sur place, nappées de cheddar fondu et d'oignons frits.">
+            <button class="product__open" type="button" aria-haspopup="dialog">
+              <img src="images/frites-cheddar-400.webp" srcset="images/frites-cheddar-400.webp 400w, images/frites-cheddar-800.webp 800w" sizes="(min-width: 960px) 280px, 46vw" alt="" width="400" height="400" loading="lazy">
+              <span class="product__name">Frites Cheddar</span>
+              <span class="product__price">1 500 FCFA</span>
+            </button>
+            <button class="add" type="button" aria-label="Ajouter Frites Cheddar au panier">+</button>
+          </article>
+          <article class="product" data-id="wrap-crousti" data-name="Wrap Crousti" data-price="2500" data-img="images/wrap-crousti" data-desc="Poulet pané croustillant, crudités fraîches et sauce ail et fines herbes.">
+            <button class="product__open" type="button" aria-haspopup="dialog">
+              <img src="images/wrap-crousti-400.webp" srcset="images/wrap-crousti-400.webp 400w, images/wrap-crousti-800.webp 800w" sizes="(min-width: 960px) 280px, 46vw" alt="" width="400" height="400" loading="lazy">
+              <span class="product__name">Wrap Crousti</span>
+              <span class="product__price">2 500 FCFA</span>
+            </button>
+            <button class="add" type="button" aria-label="Ajouter Wrap Crousti au panier">+</button>
+          </article>
+        </div>
+
+        <!-- Carte complète par catégorie -->
+        <div class="categories-list">
+          <section class="category" id="burgers" aria-labelledby="cat-burgers">
+            <h3 class="category__title" id="cat-burgers">Burgers</h3>
+            <ul class="items">
+              <li class="item" data-id="classic-smash" data-name="Classic Smash" data-price="2500" data-desc="Un steak smashé, cheddar, cornichons, ketchup et moutarde."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Classic Smash</span><span class="item__desc">Un steak smashé, cheddar, cornichons, ketchup et moutarde.</span><span class="item__price">2 500 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Classic Smash au panier">+</button></li>
+              <li class="item" data-id="double-smash" data-name="Double Smash" data-price="3500" data-img="images/double-smash" data-desc="Deux steaks smashés à la commande, double cheddar fondu, oignons caramélisés et sauce maison, dans un pain brioché toasté."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Double Smash</span><span class="item__desc">Deux steaks, double cheddar, oignons caramélisés, sauce maison.</span><span class="item__price">3 500 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Double Smash au panier">+</button></li>
+              <li class="item" data-id="crispy-chicken" data-name="Crispy Chicken" data-price="3000" data-desc="Poulet pané, coleslaw et sauce mayo-piment."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Crispy Chicken</span><span class="item__desc">Poulet pané, coleslaw, sauce mayo-piment.</span><span class="item__price">3 000 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Crispy Chicken au panier">+</button></li>
+              <li class="item" data-id="veggie-smash" data-name="Veggie Smash" data-price="2500" data-desc="Galette de légumes, cheddar, tomate, salade et sauce yaourt."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Veggie Smash</span><span class="item__desc">Galette de légumes, cheddar, tomate, salade, sauce yaourt.</span><span class="item__price">2 500 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Veggie Smash au panier">+</button></li>
+            </ul>
+          </section>
+
+          <section class="category" id="tacos" aria-labelledby="cat-tacos">
+            <h3 class="category__title" id="cat-tacos">Tacos et wraps</h3>
+            <ul class="items">
+              <li class="item" data-id="tacos-poulet" data-name="Tacos Poulet" data-price="2500" data-desc="Poulet mariné, frites et sauce fromagère."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Tacos Poulet</span><span class="item__desc">Poulet mariné, frites, sauce fromagère.</span><span class="item__price">2 500 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Tacos Poulet au panier">+</button></li>
+              <li class="item" data-id="tacos-fire" data-name="Tacos Fire" data-price="3000" data-img="images/tacos-fire" data-desc="Poulet mariné, frites, sauce fromagère et piment maison, gratiné à la plancha."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Tacos Fire</span><span class="item__desc">Poulet épicé, piment maison, gratiné.</span><span class="item__price">3 000 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Tacos Fire au panier">+</button></li>
+              <li class="item" data-id="tacos-mixte" data-name="Tacos Mixte" data-price="3000" data-desc="Viande hachée et poulet, frites et sauce fromagère."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Tacos Mixte</span><span class="item__desc">Viande hachée et poulet, frites, sauce fromagère.</span><span class="item__price">3 000 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Tacos Mixte au panier">+</button></li>
+              <li class="item" data-id="wrap-crousti" data-name="Wrap Crousti" data-price="2500" data-img="images/wrap-crousti" data-desc="Poulet pané croustillant, crudités fraîches et sauce ail et fines herbes."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Wrap Crousti</span><span class="item__desc">Poulet pané, crudités, sauce ail et fines herbes.</span><span class="item__price">2 500 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Wrap Crousti au panier">+</button></li>
+            </ul>
+          </section>
+
+          <section class="category" id="accompagnements" aria-labelledby="cat-sides">
+            <h3 class="category__title" id="cat-sides">Accompagnements</h3>
+            <ul class="items">
+              <li class="item" data-id="frites" data-name="Frites maison" data-price="1000" data-desc="Coupées sur place, sel de mer."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Frites maison</span><span class="item__desc">Coupées sur place, sel de mer.</span><span class="item__price">1 000 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Frites maison au panier">+</button></li>
+              <li class="item" data-id="frites-cheddar" data-name="Frites Cheddar" data-price="1500" data-img="images/frites-cheddar" data-desc="Frites fraîches coupées sur place, nappées de cheddar fondu et d'oignons frits."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Frites Cheddar</span><span class="item__desc">Cheddar fondu, oignons frits.</span><span class="item__price">1 500 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Frites Cheddar au panier">+</button></li>
+              <li class="item" data-id="nuggets" data-name="Nuggets x6" data-price="1500" data-desc="Six nuggets de poulet croustillants, sauce au choix."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Nuggets x6</span><span class="item__desc">Poulet croustillant, sauce au choix.</span><span class="item__price">1 500 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Nuggets x6 au panier">+</button></li>
+              <li class="item" data-id="onion-rings" data-name="Onion rings x8" data-price="1500" data-desc="Huit rondelles d'oignon panées."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Onion rings x8</span><span class="item__desc">Rondelles d'oignon panées.</span><span class="item__price">1 500 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Onion rings x8 au panier">+</button></li>
+            </ul>
+          </section>
+
+          <section class="category" id="boissons" aria-labelledby="cat-drinks">
+            <h3 class="category__title" id="cat-drinks">Boissons et desserts</h3>
+            <ul class="items">
+              <li class="item" data-id="soda" data-name="Soda 33 cl" data-price="500" data-desc="Au choix selon disponibilité."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Soda 33 cl</span><span class="item__desc">Au choix selon disponibilité.</span><span class="item__price">500 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Soda 33 cl au panier">+</button></li>
+              <li class="item" data-id="jus" data-name="Jus frais" data-price="1000" data-desc="Orange pressée ou citronnade maison."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Jus frais</span><span class="item__desc">Orange pressée ou citronnade maison.</span><span class="item__price">1 000 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Jus frais au panier">+</button></li>
+              <li class="item" data-id="milkshake" data-name="Milkshake" data-price="1500" data-desc="Vanille, chocolat ou fraise."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Milkshake</span><span class="item__desc">Vanille, chocolat ou fraise.</span><span class="item__price">1 500 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Milkshake au panier">+</button></li>
+              <li class="item" data-id="sundae" data-name="Sundae" data-price="1000" data-desc="Glace vanille, nappage chocolat ou caramel."><button class="item__open" type="button" aria-haspopup="dialog"><span class="item__name">Sundae</span><span class="item__desc">Glace vanille, nappage chocolat ou caramel.</span><span class="item__price">1 000 FCFA</span></button><button class="add" type="button" aria-label="Ajouter Sundae au panier">+</button></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menus : grandes bannières, numérotées car ce sont de vrais numéros de menu -->
+    <section class="combos" id="menus" aria-labelledby="menus-title">
+      <div class="container">
+        <h2 class="section-title" id="menus-title">Les menus</h2>
+        <div class="combos__list">
+          <article class="combo" data-id="menu-smash" data-name="Menu Smash" data-price="4000" data-img="images/double-smash" data-desc="Un burger au choix, des frites maison et une boisson.">
+            <img src="images/double-smash-800.webp" alt="" width="800" height="800" loading="lazy">
+            <div class="combo__body">
+              <p class="combo__number">Menu n°1</p>
+              <h3 class="combo__name">Menu Smash</h3>
+              <p class="combo__desc">Un burger au choix, des frites maison et une boisson.</p>
+              <p class="combo__price">4 000 FCFA</p>
+              <button class="btn btn--primary add add--wide" type="button" aria-label="Ajouter Menu Smash au panier">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="combo" data-id="menu-etudiant" data-name="Menu Étudiant" data-price="3000" data-img="images/frites-cheddar" data-desc="Classic Smash, frites et soda, sur présentation de la carte étudiante.">
+            <img src="images/frites-cheddar-800.webp" alt="" width="800" height="800" loading="lazy">
+            <div class="combo__body">
+              <p class="combo__number">Menu n°2</p>
+              <h3 class="combo__name">Menu Étudiant</h3>
+              <p class="combo__desc">Classic Smash, frites et soda, sur présentation de la carte étudiante.</p>
+              <p class="combo__price">3 000 FCFA</p>
+              <button class="btn btn--primary add add--wide" type="button" aria-label="Ajouter Menu Étudiant au panier">Ajouter au panier</button>
+            </div>
+          </article>
+          <article class="combo" data-id="box-partage" data-name="Box à partager" data-price="10000" data-img="images/tacos-fire" data-desc="Deux burgers, un Tacos Fire, deux frites, nuggets x6 et trois boissons.">
+            <img src="images/tacos-fire-800.webp" alt="" width="800" height="800" loading="lazy">
+            <div class="combo__body">
+              <p class="combo__number">Menu n°3</p>
+              <h3 class="combo__name">Box à partager</h3>
+              <p class="combo__desc">Deux burgers, un Tacos Fire, deux frites, nuggets x6 et trois boissons.</p>
+              <p class="combo__price">10 000 FCFA</p>
+              <button class="btn btn--primary add add--wide" type="button" aria-label="Ajouter Box à partager au panier">Ajouter au panier</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infos pratiques et contact -->
+    <section class="infos" id="infos" aria-labelledby="infos-title">
+      <div class="container infos__grid">
+        <div>
+          <h2 class="section-title" id="infos-title">Venir nous voir</h2>
+          <dl class="infos__list">
+            <div><dt>Adresse</dt><dd>[À fournir par le client]</dd></div>
+            <div><dt>Horaires</dt><dd>Tous les jours de 12h à minuit (démo)</dd></div>
+            <div><dt>Téléphone</dt><dd><a href="tel:+22900000000">[À fournir par le client]</a></dd></div>
+            <div><dt>Commande</dt><dd>Sur place, à emporter ou en livraison. Zone de livraison : [À fournir par le client]</dd></div>
+          </dl>
+          <div class="infos__actions">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Cotonou" class="btn btn--primary" target="_blank" rel="noopener">Itinéraire</a>
+            <a href="tel:+22900000000" class="btn btn--ghost">Appeler</a>
+          </div>
+
+          <!-- Formulaire de contact : ouvre WhatsApp avec le message prêt (aucun serveur) -->
+          <form class="contact" action="https://wa.me/2290155703872" method="get" target="_blank" rel="noopener">
+            <h3 class="contact__title">Une question, une commande de groupe ?</h3>
+            <input type="hidden" name="text" value="Bonjour, j'ai une question sur la démo Crousti Street.">
+            <div class="field">
+              <label for="c-nom">Votre prénom</label>
+              <input id="c-nom" type="text" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="c-msg">Votre message</label>
+              <textarea id="c-msg" rows="4" required></textarea>
+            </div>
+            <button class="btn btn--primary" type="submit">Envoyer sur WhatsApp</button>
+            <p class="contact__note">Démo : le message s'ouvre dans WhatsApp, adressé à l'agence qui a créé ce site.</p>
+          </form>
+        </div>
+        <div class="map">
+          <iframe title="Carte de localisation du restaurant" src="https://maps.google.com/maps?q=Cotonou&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pied de page -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="wordmark wordmark--small">Crousti Street</p>
+      <p class="footer__small">© <span id="year"></span> Crousti Street, site de démonstration. Conçu par Adnane MOUSSA.</p>
+    </div>
+  </footer>
+
+  <!-- Barre mobile : panier toujours accessible -->
+  <div class="bar" data-bar>
+    <a href="tel:+22900000000" class="bar__call">Appeler</a>
+    <a href="#" class="bar__wa js-whatsapp" data-message="Bonjour, j'ai une question." aria-label="Nous écrire sur WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z" fill="currentColor"/></svg>
+    </a>
+    <button class="bar__cart" type="button" aria-haspopup="dialog" aria-controls="cart">
+      <span data-cart-label-bar>Mon panier</span>
+      <span data-cart-total-bar hidden>0 FCFA</span>
+    </button>
+  </div>
+
+  <!-- Bouton WhatsApp flottant -->
+  <a href="#" class="wa-float js-whatsapp" data-message="Bonjour, j'ai une question." aria-label="Nous écrire sur WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z" fill="currentColor"/></svg>
+  </a>
+
+  <!-- Fiche produit -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-name">
+    <form method="dialog" class="sheet__close-form"><button class="icon-btn" aria-label="Fermer">×</button></form>
+    <img class="sheet__img" src="" alt="" width="800" height="800" hidden>
+    <div class="sheet__body">
+      <h2 class="sheet__name" id="sheet-name"></h2>
+      <p class="sheet__desc"></p>
+      <div class="sheet__row">
+        <div class="qty" role="group" aria-label="Quantité">
+          <button type="button" class="qty__btn" data-qty="-1" aria-label="Retirer un">−</button>
+          <output class="qty__value" aria-live="polite">1</output>
+          <button type="button" class="qty__btn" data-qty="1" aria-label="Ajouter un">+</button>
+        </div>
+        <button type="button" class="btn btn--primary sheet__add">Ajouter</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Panier -->
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <div class="drawer__head">
+      <h2 class="drawer__title" id="cart-title">Votre commande</h2>
+      <form method="dialog"><button class="icon-btn" aria-label="Fermer le panier">×</button></form>
+    </div>
+    <p class="drawer__empty" data-cart-empty>Votre panier est vide. Ajoutez un plat depuis la carte.</p>
+    <ul class="lines" data-cart-lines></ul>
+    <div class="drawer__foot" data-cart-foot hidden>
+      <fieldset class="mode">
+        <legend>Comment voulez-vous la récupérer ?</legend>
+        <label><input type="radio" name="mode" value="À emporter" checked> À emporter</label>
+        <label><input type="radio" name="mode" value="Livraison"> Livraison</label>
+      </fieldset>
+      <div class="field">
+        <label for="cart-note">Une précision ? (adresse, sauce, sans oignon…)</label>
+        <textarea id="cart-note" rows="2"></textarea>
+      </div>
+      <p class="total"><span>Total</span><span data-cart-total>0 FCFA</span></p>
+      <a href="#" class="btn btn--primary btn--block" data-send-order target="_blank" rel="noopener">Envoyer la commande sur WhatsApp</a>
+      <p class="drawer__note">Démo : la commande test est envoyée à l'agence qui a créé ce site, pas à un vrai restaurant.</p>
+    </div>
+  </dialog>
+
+  <p class="toast" role="status" data-toast></p>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
