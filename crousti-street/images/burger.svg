@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Burger">
+  <!-- Pain du dessus -->
+  <path d="M30 92c0-38 32-62 70-62s70 24 70 62z" fill="#F4A340"/>
+  <g fill="#FFE8B0">
+    <ellipse cx="70" cy="55" rx="5" ry="3" transform="rotate(-20 70 55)"/>
+    <ellipse cx="100" cy="46" rx="5" ry="3"/>
+    <ellipse cx="130" cy="55" rx="5" ry="3" transform="rotate(20 130 55)"/>
+    <ellipse cx="85" cy="72" rx="5" ry="3" transform="rotate(-10 85 72)"/>
+    <ellipse cx="118" cy="72" rx="5" ry="3" transform="rotate(10 118 72)"/>
+  </g>
+  <!-- Salade -->
+  <path d="M24 98q10-10 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0v8H24z" fill="#6BBF4E"/>
+  <!-- Fromage -->
+  <path d="M28 104h144l-10 10-12-6-14 14-12-12-16 12-14-10-14 12-12-10-14 8z" fill="#FFC72C"/>
+  <!-- Steak -->
+  <rect x="26" y="112" width="148" height="26" rx="13" fill="#5A2E1A"/>
+  <rect x="34" y="118" width="132" height="4" rx="2" fill="#7A4128"/>
+  <!-- Tomate -->
+  <rect x="32" y="138" width="136" height="8" rx="4" fill="#E63946"/>
+  <!-- Pain du dessous -->
+  <path d="M30 148h140v6c0 12-10 20-22 20H52c-12 0-22-8-22-20z" fill="#E8913A"/>
+</svg>
