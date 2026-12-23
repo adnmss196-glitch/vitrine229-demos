@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le Maquis du Soleil, maquis et cuisine béninoise à Cotonou | Démonstration</title>
+  <meta name="claude:search" content="Page vitrine d'un maquis fictif : une assiette se lève comme un soleil, un pagne se déroule et les plats se posent au défilement. On compose sa table et on envoie la commande sur WhatsApp. Style enseigne peinte, orange huile rouge, bissap et vert feuille.">
+  <meta name="description" content="Amiwo, poisson braisé, alloco et jus maison à Cotonou. Dressez votre table et envoyez-la sur WhatsApp. Commerce fictif, site de démonstration.">
+  <meta name="theme-color" content="#F6A71E">
+  <!-- Démo : ne pas indexer un commerce fictif. À retirer pour un vrai client. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="images/bissap.webp" type="image/webp">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/ranchers.woff2" crossorigin>
+  <link rel="preload" as="image" href="images/amiwo.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="evitement" href="#menu">Aller au menu</a>
+  <p class="demo">Commerce fictif. <a href="#" class="js-wa">Le même pour votre commerce ?</a></p>
+
+  <header class="tete">
+    <a class="tete__nom" translate="no" href="#haut">Le Maquis du Soleil</a>
+    <nav aria-label="Navigation principale"><a href="#menu">Le menu</a><a href="#traiteur">Traiteur</a><a href="#infos">Horaires et accès</a></nav>
+    <button class="ma-table" type="button" aria-haspopup="dialog" data-ouvrir>Ma table <span data-nombre>0</span></button>
+  </header>
+
+  <main id="haut">
+    <!-- Le soleil est une assiette d'amiwo : elle se lève, le pagne monte, la table se dresse (js/scene.js).
+         Sans JavaScript ou avec « réduire les animations » : l'accueil, puis la table déjà mise. -->
+    <section class="scene" id="scene" aria-labelledby="titre">
+      <div class="stage">
+        <div class="ciel" aria-hidden="true"><div class="rayons"></div></div>
+        <div class="accueil">
+          <h1 class="enseigne" id="titre" translate="no"><span>Le Maquis</span> <span>du Soleil</span></h1>
+          <p class="accueil__quoi">Cuisine béninoise à Cotonou, servie chaude et commandée en un message.</p>
+          <div class="accueil__geste">
+            <a class="btn btn--bleu" href="#menu">Voir le menu</a>
+            <p class="statut" id="statut" aria-live="polite">Horaires</p>
+          </div>
+        </div>
+        <div class="table">
+          <div class="pagne" aria-hidden="true"></div>
+          <ul class="plats" aria-label="Les plats du maquis">
+          <li class="plat plat--amiwo" data-id="amiwo" data-name="Amiwo au poulet" data-price="2500">
+            <img src="images/amiwo.webp" alt="" width="900" height="900" fetchpriority="high">
+            <div class="etiquette"><p><strong>Amiwo au poulet</strong><span>2 500 FCFA</span></p><button class="plus" type="button" aria-label="Ajouter Amiwo au poulet à ma table">+</button></div>
+          </li>
+          <li class="plat plat--poisson" data-id="poisson" data-name="Poisson braisé + alloco" data-price="3500">
+            <img src="images/poisson.webp" alt="" width="900" height="900" fetchpriority="low">
+            <div class="etiquette"><p><strong>Poisson braisé + alloco</strong><span>3 500 FCFA</span></p><button class="plus" type="button" aria-label="Ajouter Poisson braisé + alloco à ma table">+</button></div>
+          </li>
+          <li class="plat plat--alloco" data-id="alloco" data-name="Alloco et arachides" data-price="1500">
+            <img src="images/alloco.webp" alt="" width="900" height="900" fetchpriority="low">
+            <div class="etiquette"><p><strong>Alloco et arachides</strong><span>1 500 FCFA</span></p><button class="plus" type="button" aria-label="Ajouter Alloco et arachides à ma table">+</button></div>
+          </li>
+          <li class="plat plat--bissap" data-id="bissap" data-name="Bissap maison" data-price="500">
+            <img src="images/bissap.webp" alt="" width="900" height="900" fetchpriority="low">
+            <div class="etiquette"><p><strong>Bissap maison</strong><span>500 FCFA</span></p><button class="plus" type="button" aria-label="Ajouter Bissap maison à ma table">+</button></div>
+          </li>
+          <li class="plat plat--ananas" data-id="ananas" data-name="Jus d'ananas" data-price="700">
+            <img src="images/ananas.webp" alt="" width="900" height="900" fetchpriority="low">
+            <div class="etiquette"><p><strong>Jus d'ananas</strong><span>700 FCFA</span></p><button class="plus" type="button" aria-label="Ajouter Jus d'ananas à ma table">+</button></div>
+          </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="t-menu">
+      <div class="large">
+        <h2 class="enseigne enseigne--h2" id="t-menu">Le menu</h2>
+        <p class="chapo">Touchez « + » pour poser un plat sur votre table, puis envoyez le tout sur WhatsApp. Prix de démonstration.</p>
+        <div class="menu__cols">
+          <div><h3>Les plats</h3><ul class="lignes-menu">
+            <li data-id="amiwo" data-name="Amiwo au poulet" data-price="2500"><img src="images/amiwo.webp" alt="" width="900" height="900" loading="lazy"><div><h4>Amiwo au poulet</h4><p>Pâte rouge, poulet braisé, piment frais</p></div><span class="prix">2 500 FCFA</span><button class="plus" type="button" aria-label="Ajouter Amiwo au poulet à ma table">+</button></li>
+            <li data-id="poisson" data-name="Poisson braisé + alloco" data-price="3500"><img src="images/poisson.webp" alt="" width="900" height="900" loading="lazy"><div><h4>Poisson braisé + alloco</h4><p>Poisson du jour, bananes plantain frites</p></div><span class="prix">3 500 FCFA</span><button class="plus" type="button" aria-label="Ajouter Poisson braisé + alloco à ma table">+</button></li>
+            <li data-id="alloco" data-name="Alloco et arachides" data-price="1500"><img src="images/alloco.webp" alt="" width="900" height="900" loading="lazy"><div><h4>Alloco et arachides</h4><p>Bananes plantain frites, arachides grillées</p></div><span class="prix">1 500 FCFA</span><button class="plus" type="button" aria-label="Ajouter Alloco et arachides à ma table">+</button></li>
+          </ul></div>
+          <div><h3>Les boissons</h3><ul class="lignes-menu">
+            <li data-id="bissap" data-name="Bissap maison" data-price="500"><img src="images/bissap.webp" alt="" width="900" height="900" loading="lazy"><div><h4>Bissap maison</h4><p>Fleurs d'hibiscus, gingembre</p></div><span class="prix">500 FCFA</span><button class="plus" type="button" aria-label="Ajouter Bissap maison à ma table">+</button></li>
+            <li data-id="ananas" data-name="Jus d'ananas" data-price="700"><img src="images/ananas.webp" alt="" width="900" height="900" loading="lazy"><div><h4>Jus d'ananas</h4><p>Ananas pressé, servi frais</p></div><span class="prix">700 FCFA</span><button class="plus" type="button" aria-label="Ajouter Jus d'ananas à ma table">+</button></li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="traiteur" id="traiteur" aria-labelledby="t-traiteur">
+      <div class="large">
+        <div>
+          <h2 class="enseigne enseigne--h2 enseigne--jaune" id="t-traiteur">On cuisine aussi pour vos fêtes</h2>
+          <dl>
+            <div><dt>Traiteur</dt><dd>Plateaux pour anniversaires, baptêmes et réunions, sur devis.</dd></div>
+            <div><dt>Groupes</dt><dd>Réservation de tables pour 10 personnes et plus.</dd></div>
+            <div><dt>Livraison</dt><dd>Cotonou et Calavi, à domicile ou au bureau. Zones à préciser par le commerce.</dd></div>
+          </dl>
+          <a class="btn btn--jaune js-wa" href="#" data-message="Bonjour, je voudrais un devis traiteur.">Demander un devis sur WhatsApp</a>
+        </div>
+        <img src="images/traiteur.webp" alt="Buffet traiteur : bacs d'alloco et brochettes de banane plantain" width="900" height="900" loading="lazy">
+      </div>
+    </section>
+
+    <section class="infos" id="infos" aria-labelledby="t-infos">
+      <div class="large">
+        <div class="panneau">
+          <h2 class="enseigne enseigne--h2" id="t-infos">Venez manger</h2>
+          <table>
+            <tbody>
+              <tr><th scope="row">Lundi au vendredi</th><td>11h à 22h</td></tr>
+              <tr><th scope="row">Samedi</th><td>11h à 23h30</td></tr>
+              <tr><th scope="row">Dimanche</th><td>12h à 21h</td></tr>
+            </tbody>
+          </table>
+          <p>Quartier fictif, Cotonou (adresse de démonstration). Paiement en espèces ou par Mobile Money.</p>
+          <div class="gestes">
+            <a class="btn btn--bleu js-wa" href="#" data-message="Bonjour, je voudrais réserver une table.">Réserver sur WhatsApp</a>
+            <a class="btn btn--trait" href="https://www.google.com/maps/search/?api=1&amp;query=Cotonou%2C%20B%C3%A9nin" target="_blank" rel="noopener">Itinéraire</a>
+          </div>
+        </div>
+        <div class="questions">
+          <h3>Vos questions</h3>
+          <details open><summary>Livrez-vous à domicile ?</summary><p>Oui, envoyez votre commande et votre adresse sur WhatsApp. Zones et frais à préciser par le commerce.</p></details>
+          <details><summary>Comment payer ?</summary><p>En espèces ou par Mobile Money à la livraison.</p></details>
+          <details><summary>Peut-on réserver pour un groupe ?</summary><p>Oui, écrivez-nous sur WhatsApp avec la date et le nombre de personnes.</p></details>
+          <h3>Ce que disent les clients</h3>
+          <p class="avis">Ici s'affichent les vrais avis Google du commerce. Cette démonstration n'en invente pas.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p class="pied__nom" translate="no">Le Maquis du Soleil</p>
+    <p>Commerce fictif, site de démonstration conçu par Adnane MOUSSA.</p>
+    <p class="credits">Photos d'illustration retouchées. Amiwo : <a href="https://commons.wikimedia.org/wiki/File:Amiw%C3%B4_accompagn%C3%A9_de_la_viande_de_poulet.jpg" target="_blank" rel="noopener">Aimeabibis, Wikimedia Commons</a>, modifiée, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Autres photos : Masuma Rahaman, Ophelia Acquah, Israyosoy S., Sophors et Ndagi Idris, sur Pexels.</p>
+  </footer>
+
+  <div class="barre">
+    <a class="barre__wa js-wa" href="#" data-message="Bonjour, j'ai une question." aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z" fill="currentColor"/></svg></a>
+    <button type="button" class="barre__table" aria-haspopup="dialog" data-ouvrir><span>Ma table (<span data-nombre>0</span>)</span><span data-total>0 FCFA</span></button>
+  </div>
+
+  <dialog class="tiroir" id="commande" aria-labelledby="t-commande">
+    <div class="tiroir__tete"><h2 id="t-commande">Ma table</h2><form method="dialog"><button class="fermer" aria-label="Fermer">×</button></form></div>
+    <p class="tiroir__vide" data-vide>La table est encore vide. Ajoutez un plat avec « + ».</p>
+    <ul class="lignes" data-lignes></ul>
+    <div class="tiroir__pied" data-pied hidden>
+      <fieldset><legend>Comment voulez-vous manger ?</legend>
+        <label><input type="radio" name="mode" value="Livraison" checked> Livraison</label>
+        <label><input type="radio" name="mode" value="Sur place"> Sur place</label>
+        <label><input type="radio" name="mode" value="À emporter"> À emporter</label>
+      </fieldset>
+      <label class="note" for="precision">Une précision ? (adresse, heure, piment à part)<textarea id="precision" rows="2"></textarea></label>
+      <p class="somme"><span>Total</span><span data-total>0 FCFA</span></p>
+      <a class="btn btn--vert" data-envoyer href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z" fill="currentColor"/></svg>Envoyer ma table sur WhatsApp</a>
+      <p class="petit">Démo : la commande test arrive à l'agence qui a créé ce site, pas à un vrai restaurant.</p>
+    </div>
+  </dialog>
+  <p class="bulle" role="status" data-bulle></p>
+
+  <script src="js/main.js" defer></script>
+  <script src="js/scene.js" defer></script>
+</body>
+</html>

@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crousti Street – Smash burgers, tacos et frites | Site de démonstration</title>
+  <meta name="claude:search" content="Page vitrine d'un fast-food fictif : un burger s'ouvre couche par couche au défilement puis se referme. Carte, menus, panier et commande envoyée sur WhatsApp. Rouge piment, brioche et brun croûte, grandes lettres claires, photos.">
   <meta name="description" content="Crousti Street : smash burgers, tacos et frites maison. Composez votre commande et envoyez-la sur WhatsApp. Site de démonstration.">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#C4210E">
   <!-- Démo : ne pas indexer un restaurant fictif. À retirer pour un vrai client. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://adnmss196-glitch.github.io/vitrine229-demos/crousti-street/">
@@ -27,7 +28,7 @@
   <!-- Une seule famille : Archivo (axe de largeur pour les titres condensés) -->
   <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
 
-  <link rel="preload" as="image" href="images/double-smash-1080.webp" imagesrcset="images/double-smash-800.webp 800w, images/double-smash-1080.webp 1080w" imagesizes="100vw">
+  <link rel="preload" as="image" href="images/burger-entier.webp" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
 
   <!-- Données structurées (valeurs de démonstration à remplacer) -->
@@ -58,14 +59,15 @@
   </script>
 </head>
 <body>
+  <a class="evitement" href="#menu">Aller à la carte</a>
 
   <!-- Bandeau démo : à supprimer pour un vrai client -->
-  <p class="demo-banner">Restaurant fictif, site de démonstration créé par Adnane MOUSSA. <a href="#" class="js-whatsapp">Le même pour votre restaurant ?</a></p>
+  <p class="demo-banner">Restaurant fictif<span class="demo-banner__more">, site de démonstration créé par Adnane MOUSSA</span>. <a href="#" class="js-whatsapp">Le même pour votre restaurant ?</a></p>
 
   <!-- En-tête -->
   <header class="header">
     <div class="header__inner">
-      <a href="#top" class="wordmark" aria-label="Crousti Street, retour en haut">Crousti Street</a>
+      <a href="#top" class="wordmark" translate="no" aria-label="Crousti Street, retour en haut">Crousti Street</a>
       <nav class="header__nav" aria-label="Navigation principale">
         <a href="#menu">La carte</a>
         <a href="#menus">Menus</a>
@@ -80,21 +82,50 @@
   </header>
 
   <main id="top">
-    <!-- Premier écran : la photo produit est la star -->
-    <section class="hero" aria-labelledby="hero-title">
-      <img class="hero__img"
-           src="images/double-smash-1080.webp"
-           srcset="images/double-smash-800.webp 800w, images/double-smash-1080.webp 1080w"
-           sizes="100vw"
-           alt="Double smash burger, cheddar fondu et oignons caramélisés"
-           width="1080" height="1080" fetchpriority="high">
-      <div class="hero__content">
-        <p class="status" id="status" aria-live="polite"><span class="status__dot" aria-hidden="true"></span><span class="status__label">Horaires</span></p>
-        <h1 class="hero__title" id="hero-title">Smashé à la commande.</h1>
-        <p class="hero__lead">Viande pressée sur la plaque brûlante, cheddar fondu, frites coupées sur place. Prêt en 10 minutes.</p>
-        <a href="#menu" class="btn btn--primary">Commander</a>
+    <!-- Premier écran : le burger s'ouvre couche par couche au défilement (js/scene.js).
+         Sans JavaScript ou avec « réduire les animations », il reste fermé et tout se lit. -->
+    <section class="scene" id="scene" aria-labelledby="hero-title">
+      <div class="stage">
+        <p class="giant" translate="no" aria-hidden="true"><span>Crousti</span> <span>Street</span></p>
+
+        <div class="burger" role="img" aria-label="Double Smash : pain brioché, sauce maison, oignons caramélisés, deux steaks et double cheddar">
+          <img class="burger__whole" src="images/burger-entier.webp" alt="" width="900" height="758" fetchpriority="high">
+          <img class="burger__layer" data-layer="4" src="images/couche-base.webp" alt="" width="900" height="758" fetchpriority="low">
+          <img class="burger__layer" data-layer="3" src="images/couche-steak-2.webp" alt="" width="900" height="758" fetchpriority="low">
+          <img class="burger__layer" data-layer="2" src="images/couche-steak-1.webp" alt="" width="900" height="758" fetchpriority="low">
+          <img class="burger__layer" data-layer="1" src="images/couche-oignons.webp" alt="" width="900" height="758" fetchpriority="low">
+          <img class="burger__layer" data-layer="0" src="images/couche-pain.webp" alt="" width="900" height="758" fetchpriority="low">
+        </div>
+
+        <div class="intro">
+          <div class="intro__text">
+            <p class="status" id="status" aria-live="polite"><span class="status__dot" aria-hidden="true"></span><span class="status__label">Horaires</span></p>
+            <h1 class="intro__title" id="hero-title">Smash burgers, tacos et frites à Cotonou</h1>
+          </div>
+          <div class="intro__action">
+            <p class="intro__lead">Viande pressée sur la plaque brûlante, frites coupées sur place. Prêt en 10 minutes.</p>
+            <a href="#menu" class="btn btn--white">Voir la carte</a>
+          </div>
+        </div>
+
+        <ul class="notes" aria-label="Dans le Double Smash">
+          <li>Pain brioché toasté, sauce maison</li>
+          <li>Oignons caramélisés</li>
+          <li>Premier steak, cheddar fondu</li>
+          <li>Second steak, encore du cheddar</li>
+          <li>Le pain du dessous, saucé aussi</li>
+        </ul>
+
+        <div class="outro" data-id="double-smash" data-name="Double Smash" data-price="3500" data-img="images/double-smash" data-desc="Deux steaks smashés à la commande, double cheddar fondu, oignons caramélisés et sauce maison, dans un pain brioché toasté.">
+          <h2 class="outro__title">Smashé à la commande.</h2>
+          <div class="outro__buy">
+            <p class="outro__name">Double Smash <strong>3 500 FCFA</strong></p>
+            <button class="btn btn--white add add--wide" type="button" aria-label="Ajouter Double Smash au panier">Ajouter au panier</button>
+          </div>
+        </div>
       </div>
     </section>
+    <div class="vichy" aria-hidden="true"></div>
 
     <!-- Barre de catégories, fixe au défilement -->
     <nav class="categories" aria-label="Sections de la carte">
@@ -111,15 +142,15 @@
 
     <!-- La carte -->
     <section class="menu" id="menu" aria-labelledby="menu-title">
-      <div class="container">
+      <div class="menu__vitrine"><div class="container">
         <h2 class="section-title" id="menu-title">La carte</h2>
-        <p class="section-lead">Touchez un produit pour le détail, ou « + » pour l'ajouter directement. Prix indicatifs de démonstration.</p>
+        <p class="section-lead">Touchez un plat pour le détail, ou « + » pour l'ajouter tout de suite. Prix de démonstration.</p>
 
         <!-- Les incontournables : grille photo -->
         <div class="showcase">
           <article class="product" data-id="double-smash" data-name="Double Smash" data-price="3500" data-img="images/double-smash" data-desc="Deux steaks smashés à la commande, double cheddar fondu, oignons caramélisés et sauce maison, dans un pain brioché toasté.">
             <button class="product__open" type="button" aria-haspopup="dialog">
-              <img src="images/double-smash-400.webp" srcset="images/double-smash-400.webp 400w, images/double-smash-800.webp 800w" sizes="(min-width: 960px) 280px, 46vw" alt="" width="400" height="400" loading="lazy">
+              <img src="images/double-smash-400.webp" srcset="images/double-smash-400.webp 400w, images/double-smash-800.webp 800w, images/double-smash-1080.webp 1080w" sizes="(min-width: 960px) 600px, 92vw" alt="" width="400" height="400" loading="lazy">
               <span class="product__badge">Le plus commandé</span>
               <span class="product__name">Double Smash</span>
               <span class="product__price">3 500 FCFA</span>
@@ -128,7 +159,7 @@
           </article>
           <article class="product" data-id="tacos-fire" data-name="Tacos Fire" data-price="3000" data-img="images/tacos-fire" data-desc="Poulet mariné, frites, sauce fromagère et piment maison, gratiné à la plancha.">
             <button class="product__open" type="button" aria-haspopup="dialog">
-              <img src="images/tacos-fire-400.webp" srcset="images/tacos-fire-400.webp 400w, images/tacos-fire-800.webp 800w" sizes="(min-width: 960px) 280px, 46vw" alt="" width="400" height="400" loading="lazy">
+              <img src="images/tacos-fire-400.webp" srcset="images/tacos-fire-400.webp 400w, images/tacos-fire-800.webp 800w" sizes="(min-width: 960px) 600px, 92vw" alt="" width="400" height="400" loading="lazy">
               <span class="product__badge">Épicé</span>
               <span class="product__name">Tacos Fire</span>
               <span class="product__price">3 000 FCFA</span>
@@ -137,7 +168,7 @@
           </article>
           <article class="product" data-id="frites-cheddar" data-name="Frites Cheddar" data-price="1500" data-img="images/frites-cheddar" data-desc="Frites fraîches coupées sur place, nappées de cheddar fondu et d'oignons frits.">
             <button class="product__open" type="button" aria-haspopup="dialog">
-              <img src="images/frites-cheddar-400.webp" srcset="images/frites-cheddar-400.webp 400w, images/frites-cheddar-800.webp 800w" sizes="(min-width: 960px) 280px, 46vw" alt="" width="400" height="400" loading="lazy">
+              <img src="images/frites-cheddar-400.webp" srcset="images/frites-cheddar-400.webp 400w, images/frites-cheddar-800.webp 800w" sizes="(min-width: 960px) 300px, 46vw" alt="" width="400" height="400" loading="lazy">
               <span class="product__name">Frites Cheddar</span>
               <span class="product__price">1 500 FCFA</span>
             </button>
@@ -145,7 +176,7 @@
           </article>
           <article class="product" data-id="wrap-crousti" data-name="Wrap Crousti" data-price="2500" data-img="images/wrap-crousti" data-desc="Poulet pané croustillant, crudités fraîches et sauce ail et fines herbes.">
             <button class="product__open" type="button" aria-haspopup="dialog">
-              <img src="images/wrap-crousti-400.webp" srcset="images/wrap-crousti-400.webp 400w, images/wrap-crousti-800.webp 800w" sizes="(min-width: 960px) 280px, 46vw" alt="" width="400" height="400" loading="lazy">
+              <img src="images/wrap-crousti-400.webp" srcset="images/wrap-crousti-400.webp 400w, images/wrap-crousti-800.webp 800w" sizes="(min-width: 960px) 300px, 46vw" alt="" width="400" height="400" loading="lazy">
               <span class="product__name">Wrap Crousti</span>
               <span class="product__price">2 500 FCFA</span>
             </button>
@@ -153,6 +184,9 @@
           </article>
         </div>
 
+      </div></div>
+
+      <div class="menu__liste"><div class="container">
         <!-- Carte complète par catégorie -->
         <div class="categories-list">
           <section class="category" id="burgers" aria-labelledby="cat-burgers">
@@ -195,7 +229,7 @@
             </ul>
           </section>
         </div>
-      </div>
+      </div></div>
     </section>
 
     <!-- Menus : grandes bannières, numérotées car ce sont de vrais numéros de menu -->
@@ -204,7 +238,7 @@
         <h2 class="section-title" id="menus-title">Les menus</h2>
         <div class="combos__list">
           <article class="combo" data-id="menu-smash" data-name="Menu Smash" data-price="4000" data-img="images/double-smash" data-desc="Un burger au choix, des frites maison et une boisson.">
-            <img src="images/double-smash-800.webp" alt="" width="800" height="800" loading="lazy">
+            <img src="images/double-smash-800.webp" srcset="images/double-smash-400.webp 400w, images/double-smash-800.webp 800w" sizes="(min-width: 960px) 390px, (min-width: 600px) 46vw, 92vw" alt="" width="800" height="800" loading="lazy">
             <div class="combo__body">
               <p class="combo__number">Menu n°1</p>
               <h3 class="combo__name">Menu Smash</h3>
@@ -214,7 +248,7 @@
             </div>
           </article>
           <article class="combo" data-id="menu-etudiant" data-name="Menu Étudiant" data-price="3000" data-img="images/frites-cheddar" data-desc="Classic Smash, frites et soda, sur présentation de la carte étudiante.">
-            <img src="images/frites-cheddar-800.webp" alt="" width="800" height="800" loading="lazy">
+            <img src="images/frites-cheddar-800.webp" srcset="images/frites-cheddar-400.webp 400w, images/frites-cheddar-800.webp 800w" sizes="(min-width: 960px) 390px, (min-width: 600px) 46vw, 92vw" alt="" width="800" height="800" loading="lazy">
             <div class="combo__body">
               <p class="combo__number">Menu n°2</p>
               <h3 class="combo__name">Menu Étudiant</h3>
@@ -224,7 +258,7 @@
             </div>
           </article>
           <article class="combo" data-id="box-partage" data-name="Box à partager" data-price="10000" data-img="images/tacos-fire" data-desc="Deux burgers, un Tacos Fire, deux frites, nuggets x6 et trois boissons.">
-            <img src="images/tacos-fire-800.webp" alt="" width="800" height="800" loading="lazy">
+            <img src="images/tacos-fire-800.webp" srcset="images/tacos-fire-400.webp 400w, images/tacos-fire-800.webp 800w" sizes="(min-width: 960px) 390px, (min-width: 600px) 46vw, 92vw" alt="" width="800" height="800" loading="lazy">
             <div class="combo__body">
               <p class="combo__number">Menu n°3</p>
               <h3 class="combo__name">Box à partager</h3>
@@ -254,32 +288,32 @@
           </div>
 
           <!-- Formulaire de contact : ouvre WhatsApp avec le message prêt (aucun serveur) -->
-          <form class="contact" action="https://wa.me/2290155703872" method="get" target="_blank" rel="noopener">
+          <div class="contact">
             <h3 class="contact__title">Une question, une commande de groupe ?</h3>
-            <input type="hidden" name="text" value="Bonjour, j'ai une question sur la démo Crousti Street.">
             <div class="field">
               <label for="c-nom">Votre prénom</label>
-              <input id="c-nom" type="text" autocomplete="given-name" required>
+              <input id="c-nom" type="text" autocomplete="given-name">
             </div>
             <div class="field">
               <label for="c-msg">Votre message</label>
-              <textarea id="c-msg" rows="4" required></textarea>
+              <textarea id="c-msg" rows="4"></textarea>
             </div>
-            <button class="btn btn--primary" type="submit">Envoyer sur WhatsApp</button>
+            <a class="btn btn--primary" data-send-contact href="https://wa.me/2290155703872?text=Bonjour%2C%20j%27ai%20une%20question%20sur%20la%20d%C3%A9mo%20Crousti%20Street." target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
             <p class="contact__note">Démo : le message s'ouvre dans WhatsApp, adressé à l'agence qui a créé ce site.</p>
-          </form>
+          </div>
         </div>
-        <div class="map">
-          <iframe title="Carte de localisation du restaurant" src="https://maps.google.com/maps?q=Cotonou&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
+        <figure class="infos__photo">
+          <img src="images/frites-cheddar-800.webp" srcset="images/frites-cheddar-400.webp 400w, images/frites-cheddar-800.webp 800w" sizes="(min-width: 960px) 600px, 92vw" alt="Barquette de frites au cheddar et oignons frits" width="800" height="800" loading="lazy">
+        </figure>
       </div>
     </section>
   </main>
 
   <!-- Pied de page -->
+  <div class="vichy" aria-hidden="true"></div>
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="wordmark wordmark--small">Crousti Street</p>
+      <p class="wordmark wordmark--small" translate="no">Crousti Street</p>
       <p class="footer__small">© <span id="year"></span> Crousti Street, site de démonstration. Conçu par Adnane MOUSSA.</p>
     </div>
   </footer>
@@ -346,5 +380,6 @@
   <p class="toast" role="status" data-toast></p>
 
   <script src="js/main.js" defer></script>
+  <script src="js/scene.js" defer></script>
 </body>
 </html>

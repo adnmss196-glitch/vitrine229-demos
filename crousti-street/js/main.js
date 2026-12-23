@@ -1,5 +1,5 @@
 /* ==========================================================
-   Crousti Street v2 — scripts (vanilla, sans dépendance)
+   Crousti Street v4 — scripts (vanilla, sans dépendance)
    Fiche produit, panier, commande WhatsApp, horaires.
    ========================================================== */
 
@@ -240,13 +240,15 @@ $$(".js-whatsapp").forEach((lien) => {
 });
 
 // ---------- Formulaire de contact : prépare le message WhatsApp ----------
-const contact = $(".contact");
-contact.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const url = lienWhatsApp(`Bonjour, je suis ${$("#c-nom").value.trim()}.\n${$("#c-msg").value.trim()}${CONFIG.demo ? "\n\n(Message envoyé depuis la démo Crousti Street)" : ""}`);
-  // Si le navigateur bloque la nouvelle fenêtre (Facebook, Instagram), on ouvre dans l'onglet
-  if (!window.open(url, "_blank")) window.location.href = url;
-});
+// Un vrai lien, mis à jour à chaque frappe : il s'ouvre aussi dans les navigateurs de Facebook et d'Instagram.
+const lienContact = $("[data-send-contact]");
+function majLienContact() {
+  const nom = $("#c-nom").value.trim();
+  const msg = $("#c-msg").value.trim();
+  lienContact.href = lienWhatsApp(`Bonjour${nom ? `, je suis ${nom}` : ""}.\n${msg || "J'ai une question."}${CONFIG.demo ? "\n\n(Message envoyé depuis la démo Crousti Street)" : ""}`);
+}
+["#c-nom", "#c-msg"].forEach((s) => $(s).addEventListener("input", majLienContact));
+majLienContact();
 
 // ---------- Mode démo : les appels vers un numéro fictif sont bloqués ----------
 if (CONFIG.demo) {
