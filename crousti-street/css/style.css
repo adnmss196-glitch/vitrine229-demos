@@ -365,14 +365,9 @@ p { text-wrap: pretty; }
 /* ---------- Barre mobile ---------- */
 .bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-  display: grid; grid-template-columns: auto auto 1fr; gap: 8px;
+  display: grid; grid-template-columns: auto 1fr; gap: 8px;
   height: var(--bar-h); padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
   background: var(--white); border-top: 1px solid var(--line);
-}
-.bar__call {
-  display: grid; place-items: center; padding: 0 18px;
-  border: 2px solid var(--ink); border-radius: 999px;
-  font-weight: 700; text-decoration: none;
 }
 .bar__cart {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -537,14 +532,8 @@ body:has(dialog[open]) { overflow: hidden; }
 /* Barre mobile : les totaux en FCFA sont longs, on resserre sur petit écran */
 @media (max-width: 420px) {
   .bar { gap: 6px; padding-inline: 8px; }
-  .bar .bar__call { padding-inline: 12px; }
-  .bar .bar__cart { padding-inline: 12px; gap: 6px; font-size: .88rem; white-space: nowrap; }
-}
-@media (max-width: 345px) {
-  .bar .bar__call { padding-inline: 8px; font-size: .88rem; }
-  .bar .bar__cart { padding-inline: 10px; font-size: .8rem; }
-}
-
+  .bar @media (max-width: 345px) {
+  .bar 
 /* Petits écrans en hauteur : tout le panier défile, pas seulement les lignes */
 @media (max-height: 740px) {
   .drawer[open] { display: block; overflow: auto; }

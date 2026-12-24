@@ -250,14 +250,6 @@ function majLienContact() {
 ["#c-nom", "#c-msg"].forEach((s) => $(s).addEventListener("input", majLienContact));
 majLienContact();
 
-// ---------- Mode démo : les appels vers un numéro fictif sont bloqués ----------
-if (CONFIG.demo) {
-  $$('a[href^="tel:"]').forEach((a) => a.addEventListener("click", (e) => {
-    e.preventDefault();
-    afficherToast("Démo : sur le vrai site, ce bouton appelle le restaurant.");
-  }));
-}
-
 // ---------- Catégorie active dans la barre ----------
 // On fait défiler la barre horizontalement, jamais la page : sinon le défilement
 // déclenché par un clic sur une catégorie serait interrompu en route.
